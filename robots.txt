@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://santiatienza-collab.github.io/piggy-blocks-landing/sitemap.xml
