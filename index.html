@@ -34,6 +34,10 @@
 <link rel="icon" href="assets/img/icon.webp" type="image/webp">
 <link rel="apple-touch-icon" href="assets/img/icon.webp">
 
+<!-- Contador de visitas GoatCounter (sin cookies) -->
+<script data-goatcounter="https://piggyblocks.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+
 <!-- Datos estructurados para Google: la app y las preguntas frecuentes -->
 <script type="application/ld+json">
 {
@@ -445,20 +449,11 @@
     poner(guardado || ((navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en'));
   })();
 
-  // ---- Contador de visitas (GoatCounter, sin cookies). Pon aquí el código de tu cuenta (https://CODIGO.goatcounter.com) ----
-  var GOATCOUNTER_CODE = 'piggyblocks';
-  if (GOATCOUNTER_CODE) {
-    var g = document.createElement('script');
-    g.async = true;
-    g.src = '//gc.zgo.at/count.js';
-    g.setAttribute('data-goatcounter', 'https://' + GOATCOUNTER_CODE + '.goatcounter.com/count');
-    document.head.appendChild(g);
-    // cuenta también los clics en los botones de Google Play
-    document.addEventListener('click', function (e) {
-      var l = e.target.closest && e.target.closest('a.play-link, a.cta-fijo');
-      if (l && window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'click-google-play', title: 'Click Google Play', event: true });
-    });
-  }
+  // ---- Contador de visitas: GoatCounter (script oficial en el <head>). Aquí solo se cuentan los clics en Google Play ----
+  document.addEventListener('click', function (e) {
+    var l = e.target.closest && e.target.closest('a.play-link, a.cta-fijo');
+    if (l && window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'click-google-play', title: 'Click Google Play', event: true });
+  });
   // ---- Botón de descarga fijo en móvil: aparece al pasar la cabecera ----
   (function () {
     var b = document.getElementById('ctaFijo');
